@@ -97,13 +97,12 @@ export default function MBSScene() {
   }, [actions]);
 
   // Lighting and sky values based on mode
-  let hemisphereColor, hemisphereIntensity, dirLightIntensity, envIntensity, skyProps;
+  let hemisphereColor, hemisphereIntensity, dirLightIntensity, skyProps;
   if (isDarkMode) {
     // Night mode: deep blue/purple sky, very low ambient, vibrant lights on figure
     hemisphereColor = new THREE.Color(0x0a0a23); // deep night blue
     hemisphereIntensity = 0.01;
     dirLightIntensity = 0.04;
-    envIntensity = 0.01;
     skyProps = {
       distance: 400,
       sunPosition: [0, 0, 0],
@@ -120,7 +119,6 @@ export default function MBSScene() {
     hemisphereColor = new THREE.Color(0xffffff);
     hemisphereIntensity = 0.2;
     dirLightIntensity = 0.5;
-    envIntensity = 0.2;
     skyProps = {
       distance: 450000,
       sunPosition: [0, 10, 0],
@@ -188,7 +186,8 @@ export default function MBSScene() {
       {/* Sun only in day mode */}
       {!isDarkMode && <Sun position={[0, 100, -200]} radius={16} />}
       <Sky {...skyProps} />
-      <Environment preset={isDarkMode ? "forest" : "city"} intensity={envIntensity} />
+      {/* Self-hosted so the page does not wait on a third-party download */}
+      <Environment files={isDarkMode ? '/hdri/forest.exr' : '/hdri/city.exr'} />
       <group position={[0, -4, 0]}>
         {/* Character model */}
         <primitive object={gltf.scene} scale={6} />

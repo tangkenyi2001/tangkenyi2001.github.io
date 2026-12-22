@@ -1,0 +1,12 @@
+---
+// Puts Work, Resume and Blog at the top of the phone menu.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import SocialIcons from './SocialIcons.astro';
+---
+
+<nav class="phone-tabs md:sl-hidden" aria-label="Main sections"><SocialIcons /></nav>
+<Default><slot /></Default>
+
+<style>
+  .phone-tabs { display: flex; gap: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--sl-color-gray-5); font-size: var(--sl-text-lg); }
+</style>

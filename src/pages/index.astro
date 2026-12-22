@@ -2,7 +2,14 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import Scene from '../components/three/Scene.jsx';
 ---
-<StarlightPage frontmatter={{ title: 'Hello from Ken', template: 'splash' }}>
+<StarlightPage
+  frontmatter={{
+    title: 'Hello from Ken',
+    template: 'splash',
+    // Start downloading the model while the 3D code is still loading
+    head: [{ tag: 'link', attrs: { rel: 'preload', href: '/mbs.glb', as: 'fetch', crossorigin: 'anonymous' } }],
+  }}
+>
   <div class="not-content home">
     <section class="terminal">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>ken: ~</span></div>
@@ -11,6 +18,10 @@ import Scene from '../components/three/Scene.jsx';
         <h1>Ken Yi</h1>
         <p class="cmd" aria-hidden="true">cat about.txt</p>
         <p>Computer Engineering graduate from NTU. I build side projects around large language models, distributed systems and emerging infrastructure.</p>
+        <p class="links">
+          <a href="https://github.com/tangkenyi2001" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/tang-ken-yi-05629421a/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
         <p class="cmd" aria-hidden="true">ls</p>
         <nav aria-label="Main sections">
           <a href="/docs/intro">work/</a>
@@ -19,7 +30,9 @@ import Scene from '../components/three/Scene.jsx';
         </nav>
         <p class="cmd" aria-hidden="true">./render Ken</p>
         <div class="scene">
-          <Scene client:only="react" />
+          <Scene client:only="react">
+            <p class="scene-wait" slot="fallback">loading 3D scene...</p>
+          </Scene>
         </div>
         <p class="cmd" aria-hidden="true"><span class="cursor"></span></p>
       </div>
@@ -43,7 +56,10 @@ import Scene from '../components/three/Scene.jsx';
   .body .cmd { margin-top: 0.8rem; color: var(--sl-color-white); }
   .body .cmd:first-child { margin-top: 0; }
   .cmd::before { content: '$ '; color: var(--ken-pop); font-weight: 700; }
+  .scene-wait { height: 100%; display: grid; place-items: center; }
   h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.2; color: var(--sl-color-text-accent); margin: 0.2rem 0; }
+  .body p.links { display: flex; gap: 1.5rem; margin-top: 0.4rem; }
+  .links a { color: var(--sl-color-text-accent); text-underline-offset: 4px; }
   nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
   nav a { color: var(--sl-color-text-accent); font-weight: 700; text-underline-offset: 4px; }
   nav a:hover { background: var(--sl-color-text-accent); color: var(--sl-color-black); text-decoration: none; }

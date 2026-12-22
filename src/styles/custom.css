@@ -36,3 +36,6 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 
 /* Round avatar in the header */
 .site-title img { border-radius: 50%; aspect-ratio: 1; }
+
+/* The phone menu shows the tabs at the top, so drop the copy in its footer */
+.mobile-preferences .social-icons { display: none; }

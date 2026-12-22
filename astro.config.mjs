@@ -21,6 +21,8 @@ export default defineConfig({
       components: {
         SocialIcons: './src/components/SocialIcons.astro',
         Footer: './src/components/Footer.astro',
+        Header: './src/components/Header.astro',
+        Sidebar: './src/components/Sidebar.astro',
       },
       sidebar: [
         { slug: 'docs/intro' },
