@@ -1,0 +1,135 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { siApple, siPaypal, siSap, siVllm } from 'simple-icons';
+
+const experience = [
+  {
+    role: 'Software Engineer Intern', org: 'Apple', logo: siApple, dates: 'Feb 2026 – Aug 2026',
+    summary: 'AI agent for ServiceNow incidents, deployed to production.',
+    points: [
+      'Built an AI agent that routes new tickets to predefined workflows with regex-based classification, orchestrating MCP tool calls, RAG retrieval over historical tickets, and Splunk logs and metrics to produce root cause analysis before support pickup.',
+      'Cut mean time-to-resolution by 20% (10 hrs → 8 hrs) on live ServiceNow tickets, with strong feedback from the support team.',
+      'Eliminated manual triage work with custom MCP servers that exposed logs, metrics and knowledge bases to the agent.',
+    ],
+  },
+  {
+    role: 'Software Engineer Intern', org: 'PayPal', logo: siPaypal, dates: 'Jul 2025 – Dec 2025',
+    summary: 'Agentic developer tooling and MCP authentication.',
+    points: [
+      'Engineered reusable Claude Skills and slash commands for LLM-driven TDD feedback loops, adopted by 2 engineering teams with 20–30% faster development cycles.',
+      "Pioneered the team's first OAuth 2.0 authentication with SSO for MCP server integration, with full technical documentation.",
+      'Drove adoption across teams by presenting to 30+ stakeholders across time zones and writing internal technical blogs.',
+    ],
+  },
+  {
+    role: 'Software Engineer Intern', org: 'SAP', logo: siSap, dates: 'Jan 2025 – Jul 2025',
+    summary: 'Backend for an internal LLM platform.',
+    points: [
+      'Delivered backend services for an internal LLM platform used across engineering teams, shipping an end-to-end product with cross-functional partners.',
+      'Built Node.js features: Amazon S3 file upload, persistent chat history with optimised session indexing, and document-based conversational querying.',
+      'Led the development of an LLM-powered PowerPoint generation pipeline, integrated into the internal productivity platform.',
+      'Added observability by logging metrics and application data to OpenSearch.',
+      'Deployed and optimised LLMs with Docker and vLLM, reducing inference costs and improving latency.',
+    ],
+  },
+];
+
+const projects = [
+  {
+    role: 'Cold-start latency reduction in vLLM', org: 'Final Year Project', crest: true, logo: siVllm, dates: 'May 2025 – 2026',
+    summary: 'A pre-warmed Worker Controller for vLLM.',
+    link: '/docs/worker-controller/intro',
+    points: [
+      'Architected a centralised Worker Controller in Python (ProxyExecutor and per-engine IPC queues) that decouples GPU worker lifecycle from model lifecycle, so a pre-initialised pool serves multiple engines with on-demand model loading.',
+      'Cut engine start-up time by 19.3% (11.72 s → 9.46 s) on Qwen3-8B across dual V100 GPUs, with a 79.7% reduction in non-model-loading overhead (3.00 s → 0.61 s).',
+    ],
+  },
+];
+
+const sections = [
+  { heading: 'Experience', items: experience },
+  { heading: 'Projects', items: projects },
+];
+---
+<StarlightPage frontmatter={{ title: 'Resume', template: 'splash' }}>
+  <div class="not-content resume">
+    <p class="actions">
+      <a href="/TANG_KEN_%20YI_Resume.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+    </p>
+
+    {sections.map(({ heading, items }) => (
+      <section>
+        <h2>{heading}</h2>
+        <ol class="timeline">
+          {items.map((item) => (
+            <li>
+              <details>
+                <summary>
+                  <span class="logos">
+                    {'crest' in item && (
+                      <span class="logo"><img src="/img/ntu-crest.png" alt="Nanyang Technological University" /></span>
+                    )}
+                    {'logo' in item && (
+                      <span class="logo">
+                        <svg viewBox="0 0 24 24" role="img" aria-label={(item.logo as typeof siApple).title} fill={`#${(item.logo as typeof siApple).hex}`}>
+                          <path d={(item.logo as typeof siApple).path} />
+                        </svg>
+                      </span>
+                    )}
+                  </span>
+                  <span class="dates">{item.dates}</span>
+                  <span class="title">{item.role} · <b>{item.org}</b></span>
+                  <span class="summary">{item.summary}</span>
+                </summary>
+                <ul>{item.points.map((p) => <li>{p}</li>)}</ul>
+                {'link' in item && <a href={item.link as string}>Read the write-up →</a>}
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <section>
+      <h2>Education</h2>
+      <div class="school">
+      <span class="logo"><img src="/img/ntu-crest.png" alt="" /></span>
+      <div>
+      <p><b>Nanyang Technological University</b>, B.Eng. Computer Engineering, Aug 2022 – Dec 2026<br />
+      Honours (Distinction) · CGPA 4.49/5.00 · Dean's List AY2024/2025</p>
+      <p>Coursework: Data Structures and Algorithms, Operating Systems, Computer Networks, Machine Learning, Neural Networks, Natural Language Processing</p>
+      </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills and certifications</h2>
+      <p>Python, C, Java, SQL, React, JavaScript, TypeScript, Docker</p>
+      <p>AWS Certified Solutions Architect – Associate<br />Generative AI with Large Language Models (DeepLearning.AI)</p>
+    </section>
+  </div>
+</StarlightPage>
+
+<style>
+  .resume { max-width: 46rem; margin-inline: auto; font-size: var(--sl-text-sm); }
+  .resume p { margin-block: 0.5rem; }
+  h2 { font-size: var(--sl-text-xl); color: var(--sl-color-white); margin-block: 2.5rem 1rem; }
+  .actions a { font-family: var(--ken-font-mono); color: var(--sl-color-text-accent); }
+  .timeline { list-style: none; padding: 0; }
+  .timeline > li { border-bottom: 1px solid var(--sl-color-gray-5); }
+  summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 2.75rem 1fr auto; column-gap: 1rem; align-items: center; padding-block: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; grid-column: 3; grid-row: 1 / span 3; font: 1.25rem var(--ken-font-mono); color: var(--sl-color-text-accent); }
+  details[open] summary::after { content: '−'; }
+  .logos { grid-column: 1; grid-row: 1 / span 3; display: grid; gap: 0.4rem; }
+  .logo { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 8px; background: #fff; }
+  .logo svg { width: 1.75rem; height: 1.75rem; }
+  .logo img { height: 2.25rem; width: auto; }
+  .school { display: flex; gap: 1rem; align-items: flex-start; }
+  .dates, .title, .summary { grid-column: 2; }
+  .dates { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+  .title { font-size: var(--sl-text-base); color: var(--sl-color-white); }
+  details ul { margin-block: 0 1rem; padding-inline-start: 4.85rem; }
+  details ul li { margin-bottom: 0.4rem; }
+  details > a { display: inline-block; margin: 0 0 1rem 3.75rem; }
+</style>
