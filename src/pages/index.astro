@@ -30,9 +30,9 @@ import Scene from '../components/three/Scene.jsx';
         </nav>
         <p class="cmd" aria-hidden="true">./render Ken</p>
         <div class="scene">
-          <Scene client:only="react">
-            <p class="scene-wait" slot="fallback">loading 3D scene...</p>
-          </Scene>
+          <Scene client:only="react" />
+          <!-- A still of the first frame, shown until the live scene has drawn -->
+          <div class="poster" aria-hidden="true"></div>
         </div>
         <p class="cmd" aria-hidden="true"><span class="cursor"></span></p>
       </div>
@@ -56,7 +56,6 @@ import Scene from '../components/three/Scene.jsx';
   .body .cmd { margin-top: 0.8rem; color: var(--sl-color-white); }
   .body .cmd:first-child { margin-top: 0; }
   .cmd::before { content: '$ '; color: var(--ken-pop); font-weight: 700; }
-  .scene-wait { height: 100%; display: grid; place-items: center; }
   h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.2; color: var(--sl-color-text-accent); margin: 0.2rem 0; }
   .body p.links { display: flex; gap: 1.5rem; margin-top: 0.4rem; }
   .links a { color: var(--sl-color-text-accent); text-underline-offset: 4px; }
@@ -69,6 +68,18 @@ import Scene from '../components/three/Scene.jsx';
   }
   @keyframes blink { 50% { opacity: 0; } }
   .body .scene { margin-top: 0.5rem; height: clamp(380px, 60vh, 640px); overflow: hidden; border-radius: 6px; border: 1px solid var(--sl-color-gray-5); }
+  .body .scene { position: relative; }
+  .poster {
+    position: absolute; inset: 0; pointer-events: none; transition: opacity 0.4s;
+    background: #000 url('/img/posters/wide-dark.webp') center / auto 100% no-repeat;
+  }
+  :global(:root[data-theme='light']) .poster { background-color: #eef3f6; background-image: url('/img/posters/wide-light.webp'); }
+  /* Phones use a wider camera angle (see Scene.jsx), so they need their own stills */
+  @media (max-width: 767px) {
+    .poster { background-image: url('/img/posters/phone-dark.webp'); }
+    :global(:root[data-theme='light']) .poster { background-image: url('/img/posters/phone-light.webp'); }
+  }
+  .scene[data-ready] .poster { opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; }
 </style>
 
 <style is:global>

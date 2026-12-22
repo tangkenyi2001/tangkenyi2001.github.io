@@ -43,11 +43,21 @@ function Moon({ position = [60, 60, -120], radius = 8 }) {
     </mesh>
   );
 }
-import { useLoader } from '@react-three/fiber';
+import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { Environment, Sky, useAnimations } from '@react-three/drei';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import * as THREE from 'three';
+
+// Tells the page to fade out the still once the scene has really drawn
+function Ready() {
+  const gl = useThree((state) => state.gl);
+  const frames = React.useRef(0);
+  useFrame(() => {
+    if (++frames.current === 3) gl.domElement.closest('.scene')?.setAttribute('data-ready', '');
+  });
+  return null;
+}
 
 export default function MBSScene() {
   // Random messages for the character
@@ -185,6 +195,7 @@ export default function MBSScene() {
       {isDarkMode && <Moon position={[60, 60, -120]} radius={10} />}
       {/* Sun only in day mode */}
       {!isDarkMode && <Sun position={[0, 100, -200]} radius={16} />}
+      <Ready />
       <Sky {...skyProps} />
       {/* Self-hosted so the page does not wait on a third-party download */}
       <Environment files={isDarkMode ? '/hdri/forest.exr' : '/hdri/city.exr'} />

@@ -26,7 +26,10 @@ export default function Scene() {
         return false;
       }
     }
-    setWebglSupported(isWebGLAvailable());
+    const supported = isWebGLAvailable();
+    setWebglSupported(supported);
+    // Without WebGL nothing will draw, so uncover the message below
+    if (!supported) document.querySelector('.scene')?.setAttribute('data-ready', '');
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
