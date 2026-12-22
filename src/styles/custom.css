@@ -1,0 +1,38 @@
+/* Terminal theme: monospace for the logo, tabs, homepage and code; one sans font for reading */
+:root {
+  --sl-font-mono: 'JetBrains Mono Variable';
+  --ken-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+.site-title { font-family: var(--ken-font-mono); }
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+.site-title span::before { content: '~/'; opacity: 0.6; }
+
+/* Dark: green on near-black */
+:root {
+  --sl-color-accent-low: #12331f;
+  --sl-color-accent: #2ea55a;
+  --sl-color-accent-high: #6ee79a;
+  --sl-color-black: #0a0e0c;
+  --sl-color-gray-6: #131a16;
+  --sl-color-gray-5: #243029;
+  --sl-color-bg-nav: #0f1512;
+  --sl-color-bg-sidebar: #0f1512;
+  --ken-pop: #ff7ad1;
+}
+
+/* Light: dark green on paper */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d5efdc;
+  --sl-color-accent: #187a3d;
+  --sl-color-accent-high: #0f5c2d;
+  --sl-color-black: #fbfbf6;
+  --sl-color-gray-7: #f3f4ec;
+  --sl-color-gray-6: #eceee3;
+  --sl-color-gray-5: #d5d9ca;
+  --sl-color-bg-nav: #f3f4ec;
+  --sl-color-bg-sidebar: #f5f6ef;
+  --ken-pop: #a81f62;
+}
+
+/* Round avatar in the header */
+.site-title img { border-radius: 50%; aspect-ratio: 1; }

@@ -1,41 +1,16 @@
-# Website
+# Ken's portfolio
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
-
-## Installation
+Built with Astro, Starlight and starlight-blog. Requires Node 22.23.4 or newer.
 
 ```bash
-yarn
+npm ci
+npm run dev      # local preview at http://localhost:4321
+npm run build    # output in dist/
 ```
 
-## Local Development
+- Docs: `src/content/docs/docs/`
+- Blog posts: `src/content/docs/blog/`
+- 3D homepage: `src/components/three/`
+- Static files: `public/`
 
-```bash
-yarn start
-```
-
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-## Build
-
-```bash
-yarn build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
-
-```bash
-USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+Pushing to `main` deploys to GitHub Pages.
